@@ -35,7 +35,9 @@
                         <tr mat-row *matRowDef="let myRowData; let i = index; columns: columnsToDisplay"
                             [style.background-color]="myRowData.nutritions.calories <= 50
                             && myRowData.nutritions.sugar >= 8 ? '#31BF5D' :
-                            i % 2 == 0 ? '#FFFFFF' : '#FAFAFA'"></tr>
+                            i % 2 == 0 ? '#FFFFFF' : '#FAFAFA'"
+                            (click)="openDialog(myRowData)"
+                            style="cursor: pointer"></tr>
                     </table>
                     <div class="loading-spinner-container" *ngIf="!!(viewModel.loadingFruit$|async)">
                         <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>

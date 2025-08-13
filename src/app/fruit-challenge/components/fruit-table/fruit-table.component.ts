@@ -1,9 +1,13 @@
-import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, inject, OnInit, ViewChild} from '@angular/core';
 import {FruitTableViewModel} from './fruit-table-view-model';
 import {MatTableDataSource} from "@angular/material/table";
-import {Fruit} from "../../models/fruit";
+import {Fruit, getFruitProperty} from "../../models/fruit";
 import {MatSort} from "@angular/material/sort";
 import {MatSelectChange} from "@angular/material/select";
+import {
+    MAT_DIALOG_DATA,
+    MatDialog
+} from "@angular/material/dialog";
 
 @Component({
     selector: 'app-fruit-table',
@@ -16,6 +20,7 @@ export class FruitTableComponent implements OnInit, AfterViewInit {
     @ViewChild(MatSort) sort!: MatSort
     // i want to use an MatTableDataSource because it has more flexible built-in filtering and sorting options
     dataSource: MatTableDataSource<Fruit>
+    readonly dialog = inject(MatDialog);
 
     constructor(public viewModel: FruitTableViewModel) {
         this.dataSource = new MatTableDataSource(viewModel.fruitData$.value)
@@ -30,30 +35,10 @@ export class FruitTableComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.dataSource.sortingDataAccessor = this.getFruitProperty
+        this.dataSource.sortingDataAccessor = getFruitProperty
 
         this.dataSource.sort = this.sort
     }
-
-    // in hindsight this is a really shitty way of doing this but i don't know typescript well en-
-    // ough to know the right way of accessing nested properties in a struct
-    getFruitProperty(fruit: Fruit, property: string): any {
-        switch (property) {
-            case 'calories':
-                return fruit.nutritions.calories;
-            case 'carbohydrates':
-                return fruit.nutritions.carbohydrates;
-            case 'fat':
-                return fruit.nutritions.fat;
-            case 'protein':
-                return fruit.nutritions.protein;
-            case 'sugar':
-                return fruit.nutritions.sugar;
-            default:
-                return fruit[property];
-        }
-    }
-
     /**
      * filters the data source based off the text entered in the input box
      * @param event
@@ -79,4 +64,23 @@ export class FruitTableComponent implements OnInit, AfterViewInit {
 
         this.sort.sortChange.emit({active: this.sort.active, direction: this.sort.direction})
     }
+
+    /**
+     * called when a row is clicked
+     * @param fruit the fruit of the row that was clicked
+     */
+    openDialog(fruit: Fruit): void {this.dialog.open(FruitInfoDialog, {data: fruit});}
+    // obviously I don't understand how this is supposed to work
+    // but this line is needed in order for the HTML codes to see this function
+    protected readonly getFruitProperty = getFruitProperty;
+}
+
+@Component({
+    selector: 'fruit-info-dialog',
+    templateUrl: 'fruit-info-dialog.html',
+})
+export class FruitInfoDialog {
+    readonly data = inject<Fruit>(MAT_DIALOG_DATA);
+    protected readonly fields = ["id", "genus", "name", "family", "order", "carbohydrates", "protein", "fat", "calories", "sugar"]
+    protected readonly getFruitProperty = getFruitProperty;
 }
