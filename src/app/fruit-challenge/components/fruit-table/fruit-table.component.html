@@ -15,39 +15,27 @@
                         <mat-select (selectionChange)="applySortingPreference($event)">
                             <mat-option value="name-asc">Name Ascending</mat-option>
                             <mat-option value="name-desc">Name Descending</mat-option>
-                            <mat-option value="carbs-asc">Carbohydrates Ascending</mat-option>
-                            <mat-option value="carbs-desc">Carbohydrates Descending</mat-option>
+                            <mat-option value="carbohydrates-asc">Carbohydrates Ascending</mat-option>
+                            <mat-option value="carbohydrates-desc">Carbohydrates Descending</mat-option>
                         </mat-select>
                     </mat-form-field>
 
                     <table class="mat-table" mat-table [dataSource]="dataSource" matSort>
-                        <ng-container matColumnDef="name">
-                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.name}} </td>
-                        </ng-container>
-                        <ng-container matColumnDef="id">
-                            <th mat-header-cell *matHeaderCellDef> ID </th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.id}} </td>
-                        </ng-container>
-                        <ng-container matColumnDef="genus">
-                            <th mat-header-cell *matHeaderCellDef> Genus </th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.genus}} </td>
-                        </ng-container>
-                        <ng-container matColumnDef="calories">
-                            <th mat-header-cell *matHeaderCellDef> Calories</th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.calories}} </td>
-                        </ng-container>
-                        <ng-container matColumnDef="carbs">
-                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Carbohydrates</th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.carbohydrates}} </td>
-                        </ng-container>
-                        <ng-container matColumnDef="sugar">
-                            <th mat-header-cell *matHeaderCellDef>Sugar</th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.sugar}} </td>
+                        <ng-container *ngFor="let column of columnsToDisplay; index as i" [matColumnDef]="column">
+                            <!-- the columns lose their "pretty" names, but
+                            it's not hard to add back in with a dictionary -->
+                            <th mat-header-cell *matHeaderCellDef>{{ column }}</th>
+                            <td mat-cell *matCellDef="let fruit"
+                                [style.font-weight]=" column == 'calories' && fruit.nutritions.calories <= 50 ? 'bold' : 'normal'"
+                                [style.text-align]="i == columnsToDisplay.length - 1 ? 'right' : ''"
+                            >{{getFruitProperty(fruit, column)}}</td>
                         </ng-container>
 
                         <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
-                        <tr mat-row *matRowDef="let myRowData; columns: columnsToDisplay"></tr>
+                        <tr mat-row *matRowDef="let myRowData; let i = index; columns: columnsToDisplay"
+                            [style.background-color]="myRowData.nutritions.calories <= 50
+                            && myRowData.nutritions.sugar >= 8 ? '#31BF5D' :
+                            i % 2 == 0 ? '#FFFFFF' : '#FAFAFA'"></tr>
                     </table>
                     <div class="loading-spinner-container" *ngIf="!!(viewModel.loadingFruit$|async)">
                         <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>

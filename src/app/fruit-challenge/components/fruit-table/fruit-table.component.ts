@@ -12,7 +12,7 @@ import {MatSelectChange} from "@angular/material/select";
     providers: [FruitTableViewModel]
 })
 export class FruitTableComponent implements OnInit, AfterViewInit {
-    columnsToDisplay = ['id', 'name', 'genus', 'calories', 'carbs', 'sugar'];
+    columnsToDisplay = ['id', 'name', 'genus', 'calories', 'carbohydrates', 'sugar'];
     @ViewChild(MatSort) sort!: MatSort
     // i want to use an MatTableDataSource because it has more flexible built-in filtering and sorting options
     dataSource: MatTableDataSource<Fruit>
@@ -30,17 +30,28 @@ export class FruitTableComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.dataSource.sortingDataAccessor = (item, property) => {
-            switch (property) {
-                case 'carbs':   // have to do some special case because it's a sub-property
-                                // other sub-properties like sugar would need their own case also
-                    return item.nutritions.carbohydrates;
-                default:
-                    return item[property];
-            }
-        }; // i really hope there's a b etter way to do this
+        this.dataSource.sortingDataAccessor = this.getFruitProperty
 
         this.dataSource.sort = this.sort
+    }
+
+    // in hindsight this is a really shitty way of doing this but i don't know typescript well en-
+    // ough to know the right way of accessing nested properties in a struct
+    getFruitProperty(fruit: Fruit, property: string): any {
+        switch (property) {
+            case 'calories':
+                return fruit.nutritions.calories;
+            case 'carbohydrates':
+                return fruit.nutritions.carbohydrates;
+            case 'fat':
+                return fruit.nutritions.fat;
+            case 'protein':
+                return fruit.nutritions.protein;
+            case 'sugar':
+                return fruit.nutritions.sugar;
+            default:
+                return fruit[property];
+        }
     }
 
     /**
@@ -59,7 +70,7 @@ export class FruitTableComponent implements OnInit, AfterViewInit {
     applySortingPreference(event: MatSelectChange) {
         const sortingPreference = event.value.toLowerCase()
 
-        this.sort.active = sortingPreference.includes("name") ? "name" : "carbs"
+        this.sort.active = sortingPreference.includes("name") ? "name" : "carbohydrates"
         this.sort.direction = sortingPreference.includes("asc") ? "asc" : "desc"
         // prolly a bit slow to use string parsing
         // might be best to use constants wrapped in an ordered pair if you want the best performance
