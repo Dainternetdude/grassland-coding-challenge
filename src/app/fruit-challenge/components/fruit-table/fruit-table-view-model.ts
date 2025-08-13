@@ -13,7 +13,9 @@ export class FruitTableViewModel {
     this.loadingFruit$.next(true);
     this.fruitService.getAllFruits().subscribe(fruitResponse => {
       this.loadingFruit$.next(false);
-      this.fruitData$.next(fruitResponse);
+      this.fruitData$.next(fruitResponse);// shouldn't these two lines be swapped?
+        // else somebody could look for fruitdata thinking that it's done loading and it's not actually there yet
+        // i.e. the following state is possible to reach: loadingFruit == false && fruitData == null
     });
   }
 }

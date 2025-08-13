@@ -1,4 +1,4 @@
-import {FruitTableComponent} from './fruit-challenge/components/fruit-table/fruit-table.component';
+import {FruitInfoDialog, FruitTableComponent} from './fruit-challenge/components/fruit-table/fruit-table.component';
 import {RouterModule, Routes} from '@angular/router';
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
@@ -12,8 +12,11 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatCardModule} from '@angular/material/card';
-import {MatDividerModule} from '@angular/material/divider';
 import {MessagingComponent} from './messaging-challenge/components/messaging/messaging.component';
+import {MatInputModule} from "@angular/material/input";
+import {MatSortModule} from "@angular/material/sort";
+import {MatSelectModule} from "@angular/material/select";
+import {MatDialogModule} from "@angular/material/dialog";
 
 const routes: Routes = [
   {
@@ -31,26 +34,30 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes),
-    BrowserModule,
-    FormsModule,
-    ReactiveFormsModule,
-    HttpClientModule,
-    BrowserAnimationsModule,
-    MatTableModule,
-    MatProgressSpinnerModule,
-    MatIconModule,
-    MatToolbarModule,
-    MatButtonModule,
-    RouterModule,
-    MatMenuModule,
-    MatCardModule,
-    MatDividerModule
-  ],
+    imports: [
+        RouterModule.forRoot(routes),
+        BrowserModule,
+        FormsModule,
+        ReactiveFormsModule,
+        HttpClientModule,
+        BrowserAnimationsModule,
+        MatTableModule,
+        MatProgressSpinnerModule,
+        MatIconModule,
+        MatToolbarModule,
+        MatButtonModule,
+        RouterModule,
+        MatMenuModule,
+        MatCardModule,
+        MatInputModule,
+        MatSortModule,
+        MatSelectModule,
+        MatDialogModule
+    ],
   exports: [RouterModule],
   declarations: [
     FruitTableComponent,
+    FruitInfoDialog,
   ]
 })
 export class AppRoutingModule {
