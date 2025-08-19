@@ -1,4 +1,4 @@
-import {Message} from './message';
+import {Message, MessageType} from './message';
 
 export class TextMessage extends Message {
 
@@ -7,7 +7,7 @@ export class TextMessage extends Message {
     public readonly profilePictureUrl: string,
     public readonly content: string
   ) {
-    super(from, profilePictureUrl, content);
+    super(from, profilePictureUrl, content, MessageType.TEXT_MESSAGE);
   }
 
 }

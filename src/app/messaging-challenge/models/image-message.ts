@@ -1,4 +1,4 @@
-import {Message} from './message';
+import {Message, MessageType} from './message';
 
 export class ImageMessage extends Message {
 
@@ -7,7 +7,7 @@ export class ImageMessage extends Message {
     public readonly profilePictureUrl: string,
     public readonly content: string // For simplicity, this is just a string url to the image in the assets folder
   ) {
-    super(from, profilePictureUrl, content);
+    super(from, profilePictureUrl, content, MessageType.IMAGE_MESSAGE);
   }
 
 }
