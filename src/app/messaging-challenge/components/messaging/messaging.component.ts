@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import {MessagingService} from "../../services/messaging.service";
+import {TextMessage} from "../../models/text-message";
+import {ImageMessage} from "../../models/image-message";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-messaging',
@@ -7,4 +11,9 @@ import { Component } from '@angular/core';
 })
 export class MessagingComponent {
 
+    messages$: Observable<(TextMessage | ImageMessage)[]>
+
+    constructor(private messagingService: MessagingService) {
+        this.messages$ = messagingService.messages$
+    }
 }
