@@ -1,7 +1,7 @@
 import {Component, Input} from '@angular/core';
-import {Message} from '../../models/message';
 import {BaseMessageComponent} from "../base-message/base-message.component";
 import {TextMessage} from "../../models/text-message";
+import {MessagingComponent} from "../messaging/messaging.component";
 
 @Component({
     selector: 'text-message',
@@ -11,6 +11,6 @@ import {TextMessage} from "../../models/text-message";
 export class TextMessageComponent extends BaseMessageComponent {
 
   @Input() message: TextMessage;
-  user: String = "Anna";
 
+  protected readonly MessagingComponent = MessagingComponent;
 }

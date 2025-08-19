@@ -20,4 +20,6 @@ export class MessagingComponent {
     }
 
     protected readonly MessageType = MessageType;
+
+    static readonly specialUser = "Anna"
 }

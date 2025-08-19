@@ -16,6 +16,7 @@ import {HashLocationStrategy, LocationStrategy, NgOptimizedImage} from '@angular
 import {MessagingComponent} from './messaging-challenge/components/messaging/messaging.component';
 import {MatCardModule} from '@angular/material/card';
 import {TextMessageComponent} from "./messaging-challenge/components/text-message/text-message.component";
+import {ImageMessageComponent} from "./messaging-challenge/components/image-message/image-message.component";
 
 @NgModule({
     imports: [
@@ -35,11 +36,12 @@ import {TextMessageComponent} from "./messaging-challenge/components/text-messag
         MatCardModule,
         NgOptimizedImage
     ],
-  declarations: [
-    AppComponent,
-    MessagingComponent,
-    TextMessageComponent
-  ],
+    declarations: [
+        AppComponent,
+        MessagingComponent,
+        TextMessageComponent,
+        ImageMessageComponent
+    ],
   providers: [
     {
       provide: LocationStrategy,
