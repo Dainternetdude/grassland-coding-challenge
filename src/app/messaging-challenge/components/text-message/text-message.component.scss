@@ -1,0 +1,18 @@
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding: 8px;
+  gap: 8px;
+  color: white;
+}
+
+.pfp {
+  border-radius: 8px;
+}
+
+.message-text {
+  padding: 4px;
+  border-radius: 8px;
+}
