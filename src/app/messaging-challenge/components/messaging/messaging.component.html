@@ -2,7 +2,7 @@
   <div class="fake-phone">
       <div *ngFor="let message of messages$ | async">
           <text-message [message]="message" *ngIf="message.type == MessageType.TEXT_MESSAGE"/>
-          <!--image-message [message]="message" *ngIf="message.type == MessageType.IMAGE_MESSAGE"/-->
+          <image-message [message]="message" *ngIf="message.type == MessageType.IMAGE_MESSAGE"/>
       </div>
   </div>
 </div>
