@@ -1,0 +1,16 @@
+import {Component, Input} from '@angular/core';
+import {BaseMessageComponent} from "../base-message/base-message.component";
+import {ImageMessage} from "../../models/image-message";
+import {MessagingComponent} from "../messaging/messaging.component";
+
+@Component({
+    selector: 'image-message',
+    templateUrl: './image-message.component.html',
+    styleUrls: ['./image-message.component.scss']
+})
+export class ImageMessageComponent extends BaseMessageComponent {
+
+  @Input() message: ImageMessage;
+
+  protected readonly MessagingComponent = MessagingComponent;
+}

@@ -12,31 +12,36 @@ import {MatButtonModule} from '@angular/material/button';
 import {RouterModule} from '@angular/router';
 import {MatMenuModule} from '@angular/material/menu';
 import {AppRoutingModule} from './app-routing.module';
-import {HashLocationStrategy, LocationStrategy} from '@angular/common';
+import {HashLocationStrategy, LocationStrategy, NgOptimizedImage} from '@angular/common';
 import {MessagingComponent} from './messaging-challenge/components/messaging/messaging.component';
 import {MatCardModule} from '@angular/material/card';
+import {TextMessageComponent} from "./messaging-challenge/components/text-message/text-message.component";
+import {ImageMessageComponent} from "./messaging-challenge/components/image-message/image-message.component";
 
 @NgModule({
-  imports: [
-    AppRoutingModule,
-    BrowserModule,
-    FormsModule,
-    ReactiveFormsModule,
-    HttpClientModule,
-    BrowserAnimationsModule,
-    MatTableModule,
-    MatProgressSpinnerModule,
-    MatIconModule,
-    MatToolbarModule,
-    MatButtonModule,
-    RouterModule,
-    MatMenuModule,
-    MatCardModule
-  ],
-  declarations: [
-    AppComponent,
-    MessagingComponent
-  ],
+    imports: [
+        AppRoutingModule,
+        BrowserModule,
+        FormsModule,
+        ReactiveFormsModule,
+        HttpClientModule,
+        BrowserAnimationsModule,
+        MatTableModule,
+        MatProgressSpinnerModule,
+        MatIconModule,
+        MatToolbarModule,
+        MatButtonModule,
+        RouterModule,
+        MatMenuModule,
+        MatCardModule,
+        NgOptimizedImage
+    ],
+    declarations: [
+        AppComponent,
+        MessagingComponent,
+        TextMessageComponent,
+        ImageMessageComponent
+    ],
   providers: [
     {
       provide: LocationStrategy,

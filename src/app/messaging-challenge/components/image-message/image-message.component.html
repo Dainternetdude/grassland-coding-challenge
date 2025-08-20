@@ -1,0 +1,4 @@
+<div class="container" [style.flex-direction]="message.from == MessagingComponent.specialUser ? 'row-reverse' : 'row'">
+  <img class="pfp" [ngSrc]="message.profilePictureUrl" width="16" height="16" alt="profile picture"/>
+  <img class="message-image" [ngSrc]="message.content" width="100%" height=auto alt="image"/>
+</div>
